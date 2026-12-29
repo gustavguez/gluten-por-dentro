@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="es-UY">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net/npm/three@0.147.0/; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Gluten por dentro: qué le pasa al cuerpo de un celíaco, en 3D</title>
+  <meta name="description" content="Mirá en 3D qué le pasa al cuerpo de una persona celíaca cuando come gluten: intestino, piel, sangre y tiempos de recuperación, con estudios citados.">
+  <meta name="author" content="Gustavo Rodríguez">
+  <meta name="theme-color" content="#0a1117">
+  <link rel="author" href="https://gustavguez.com">
+  <link rel="canonical" href="https://gluten.gustavguez.com/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Gluten por dentro">
+  <meta property="og:locale" content="es_UY">
+  <meta property="og:title" content="Gluten por dentro: qué le pasa al cuerpo de un celíaco, en 3D">
+  <meta property="og:description" content="Mirá en 3D qué le pasa al cuerpo de una persona celíaca cuando come gluten: intestino, piel, sangre y tiempos de recuperación, con estudios citados.">
+  <meta property="og:url" content="https://gluten.gustavguez.com/">
+  <meta property="og:image" content="https://gluten.gustavguez.com/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Cuerpo humano en 3D con el intestino delgado a la vista y la línea de tiempo del gluten">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@gustavguez">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Gluten por dentro",
+  "url": "https://gluten.gustavguez.com/",
+  "description": "Mirá en 3D qué le pasa al cuerpo de una persona celíaca cuando come gluten: intestino, piel, sangre y tiempos de recuperación, con estudios citados.",
+  "inLanguage": "es-UY",
+  "image": "https://gluten.gustavguez.com/img/og.jpg",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Web",
+  "browserRequirements": "Requiere JavaScript y WebGL",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "UYU"
+  },
+  "about": {
+    "@type": "MedicalCondition",
+    "name": "Enfermedad celíaca"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Gustavo Rodríguez",
+    "url": "https://gustavguez.com"
+  }
+}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js" integrity="sha384-vV17nr/rMaJqmeZkFUzXLpHdQ+ME5QHKdydaqqN+3Ga39RJlNrTatJxHwGV4ml2C" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js" integrity="sha384-I0DMsfimAPIqWT8lF+oA997gRgdUi3jhidoTq3fN0zmn35smXZukD01FLnsPRU9i" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js" integrity="sha384-FassWWYNEPQsuRQm+59KIMcDetEc30bNyE9yfx16Ok8lvoowyH81LtrPmLWltJMh" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/shaders/CopyShader.js" integrity="sha384-jEqYdJwVhbnk5LMD7OzkM7Zn+m7ziM3b+VsGVfa/5BJobkk7Y0Gv8UWSFMs6lww0" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/shaders/LuminosityHighPassShader.js" integrity="sha384-pemnF+L/kioV52+hCxIKwYFCATMpS1eg1Jsq8tKbIwG9j4G3v6v1OpEuBnwFDfHe" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/shaders/GammaCorrectionShader.js" integrity="sha384-WgrXKKu9SL5vQ3zABmux1NpSv6hkxrBeQ0njCihwwmEdoQfRYJtVuQo0VKHhpV5v" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/postprocessing/EffectComposer.js" integrity="sha384-R0mna39OFXOi0vozEMV5F7tgsuOL4JYlJA1zMRSF/G36T6DdB9tLl4u4sGx195Te" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/postprocessing/RenderPass.js" integrity="sha384-MvqV+yMfQqfT4GMD7NmeHbAcLhOaki0I2139ZAxe6+VyME2ys9TLRrRTsFtBJK21" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/postprocessing/ShaderPass.js" integrity="sha384-ZiGZOW8SNIUe2yogdaaTRbEdiEpMlAIx9hL5bw50EwSpa4fbthhT67TiAHlC9x5U" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/postprocessing/UnrealBloomPass.js" integrity="sha384-EYOqTmLl8GhcXCeuHZ88cRp7inJaG/+pOg9hPG2GjQp535CVdHPNqMDbJMBbOypa" crossorigin="anonymous"></script>
+  <script defer src="js/about.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+<noscript>
+  <p>Gluten por dentro es una app 3D interactiva y necesita JavaScript. Muestra qué le pasa al cuerpo de una persona celíaca cuando come gluten: las vellosidades del intestino delgado se inflaman y se achatan, y con la dieta sin gluten vuelven a crecer. Es educativa y no reemplaza la consulta con un médico.</p>
+</noscript>
+
+<div class="app">
+  <header class="top">
+    <h1 class="brand">Gluten <b>por dentro</b></h1>
+    <div class="tagline">Qué le pasa al cuerpo de una persona celíaca cuando come gluten, paso a paso y con fuentes científicas.</div>
+    <button class="about-btn" id="aboutOpen" type="button">Sobre mí y contacto</button>
+    <span class="warn">Educativo · no es consejo médico</span>
+  </header>
+
+  <div class="left">
+    <div class="stage" id="stage">
+      <canvas id="body3d" aria-label="Cuerpo humano en 3D. Arrastrá para girar, rueda para acercar."></canvas>
+      <div class="tags" id="tags"></div>
+      <svg class="colines" id="colines"><line id="coLine" x1="0" y1="0" x2="0" y2="0" stroke="#eab54d" stroke-width="1.5" stroke-dasharray="3 3" visibility="hidden"/><circle id="coDot" r="5" fill="none" stroke="#eab54d" stroke-width="2" visibility="hidden"/></svg>
+      <div class="vig"></div><div class="flash" id="flash"></div>
+      <div class="impact" id="impact" aria-live="assertive"><small id="impK"></small><b id="impT"></b><span id="impS"></span></div>
+      <div class="now" id="now"><div class="nt"><b id="nTime"></b><span class="chip" id="nPhase"></span></div><div class="ttl" id="nTitle"></div><button class="more" id="readOpen" aria-controls="panel" aria-expanded="false">Leer la explicación y las fuentes →</button></div>
+      <div class="feed" id="feed" aria-live="polite" aria-label="Cambios en el cuerpo"></div>
+      <div class="stagebar">
+        <button id="heatBtn" aria-pressed="false" title="Pinta cada órgano según su estado"><span class="heatkey"></span>Mapa de daño</button>
+        <button id="showAllBtn" hidden>Mostrar todo el cuerpo</button>
+      </div>
+      <div class="hovercard" id="hovercard" hidden></div>
+      <button class="cuttag" id="cutTag" hidden></button>
+      <div class="cutkey" id="cutKey" hidden><span><i style="background:#c4685c"></i>Músculo</span><span><i style="background:#f1c9b8"></i>Submucosa</span><span><i style="background:#b8505a"></i>Criptas</span><span><i style="background:#f6b3aa"></i>Vellosidades</span><span><i style="background:#2b161a"></i>Interior (luz)</span><span><i style="background:#eab54d"></i>Gluten</span></div>
+      <div class="callout" id="callout" hidden role="dialog" aria-labelledby="coTitle">
+        <button class="x" id="coClose" aria-label="Cerrar ficha">✕</button>
+        <div class="lvl" id="coLvl"></div>
+        <h4 id="coTitle"></h4>
+        <div class="bar"><i id="coBar"></i></div>
+        <p id="coText"></p>
+        <div class="acts">
+          <button id="coZoom">Acercar</button>
+          <button id="coIso" aria-pressed="false">Aislar</button>
+          <button id="coIn" hidden>Ver por dentro</button>
+        </div>
+      </div>
+
+      <div class="blood">
+        <h3><span>Análisis de sangre</span><span>modelo</span></h3>
+        <div class="gauges">
+          <div class="g"><label>Interleucina‑2 (IL‑2) <b id="gIl2">—</b></label><div class="track"><i id="bIl2"></i></div></div>
+          <div class="g"><label>Linfocitos T anti‑gluten <b id="gTc">—</b></label><div class="track"><i id="bTc"></i></div></div>
+          <div class="g"><label>Anticuerpos anti‑tTG <b id="gAb">—</b></label><div class="track"><i id="bAb"></i></div></div>
+        </div>
+      </div>
+
+      <div class="scope">
+        <h3><span id="scopeTitle">Microscopio · intestino delgado</span><span id="marsh" class="marsh">Marsh 0</span></h3>
+        <div class="tabs" role="group" aria-label="Vista del microscopio">
+          <button id="tab3d" aria-pressed="true">Vellosidades 3D</button>
+          <button id="tabInt" aria-pressed="false">Corte intestino</button>
+          <button id="tabSkin" aria-pressed="false">Corte piel</button>
+        </div>
+        <div class="vwrap">
+          <canvas id="villi3d" aria-label="Vista ampliada de las vellosidades del intestino delgado"></canvas>
+          <canvas id="histo" hidden aria-label="Corte histológico"></canvas>
+          <div class="vlegend" id="vlegend"><span><i></i>altura sana</span></div>
+          <button class="vbig" id="vbig" aria-pressed="false">Ampliar</button>
+        </div>
+        <div class="meta">
+          <span id="m1l">Altura de las vellosidades</span><span id="vh">100%</span>
+          <span id="m2l">Linfocitos en la pared</span><span id="iel">normal</span>
+          <div class="vbar"><i id="vbar" style="width:100%"></i></div>
+          <div class="vchart" id="vchartWrap"><svg id="vchart" viewBox="0 0 300 58" preserveAspectRatio="none" aria-label="Altura de las vellosidades a lo largo del tiempo"></svg>
+            <div class="cap"><span id="vc0"></span><span>altura en el tiempo</span><span id="vc1"></span></div></div>
+        </div>
+      </div>
+      <div class="loading" id="loading" hidden>Cargando el cuerpo anatómico…</div>
+      <div class="hint">Pasá el mouse por un órgano para ver su estado<br>Tocá para abrir su ficha · arrastrá para girar</div>
+    </div>
+
+    <div class="controls">
+      <div class="row">
+        <span class="lbl">Escenario</span>
+        <div class="seg" role="group" aria-label="Escenario">
+          <button id="scA" aria-pressed="true">Un descuido (celíaco que ya hace dieta)</button>
+          <button id="scB" aria-pressed="false">Todos los días (sin diagnóstico)</button>
+        </div>
+      </div>
+      <div class="row cut">
+        <span class="lbl">Corte</span>
+        <div class="seg" role="group" aria-label="Corte del cuerpo">
+          <button id="cutNone" aria-pressed="true">Sin corte</button>
+          <button id="cutZ" aria-pressed="false">Frontal</button>
+          <button id="cutX" aria-pressed="false">Lateral</button>
+          <button id="cutY" aria-pressed="false">Horizontal</button>
+        </div>
+        <input type="range" id="cutPos" min="0" max="1000" value="500" aria-label="Posición del corte" disabled>
+        <label><input type="checkbox" id="cutOrg" checked> Cortar también los órganos</label>
+      </div>
+      <div class="row">
+        <span class="lbl">Darle de comer</span>
+        <div class="foods" id="foods"></div>
+      </div>
+      <div class="tl">
+        <div class="stepper"><button id="prevStep" class="stp" aria-label="Paso anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="nextStep" class="stp main" aria-label="Paso siguiente"><span>Siguiente</span><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="play" aria-label="Reproducir"></button></div>
+        <div class="track-wrap">
+          <div class="phases" id="phases"></div>
+          <input type="range" id="slider" min="0" max="900" step="1" value="0" aria-label="Línea de tiempo">
+          <div class="ticks" id="ticks"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <aside class="panel" id="panel" aria-label="Explicación">
+    <button class="pclose" id="readClose" aria-label="Cerrar explicación">✕</button>
+    <div>
+      <div class="when"><span class="time" id="tTime">1 h antes</span><span class="chip antes" id="tPhase">Antes</span></div>
+      <h2 id="tTitle"></h2>
+    </div>
+    <div class="story" id="tStory"></div>
+    <div>
+      <p class="sect">Qué pasa en cada parte del cuerpo</p>
+      <div class="organs" id="organs"></div>
+    </div>
+    <div class="dose" id="dose"></div>
+    <div>
+      <p class="sect">Fuentes científicas</p>
+      <ol class="refs" id="refs"></ol>
+    </div>
+    <p class="credit">Modelo anatómico 3D: <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html" target="_blank" rel="noopener">BodyParts3D</a>, © The Database Center for Life Science, licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Adaptado: simplificado y agrupado por órganos. Mitsuhashi N, et al. Nucleic Acids Res 2009;37:D782–D785.</p>
+    <p class="disclaimer">Esta app es una herramienta educativa. Simplifica procesos muy complejos y los tiempos son aproximados: cambian mucho de una persona a otra. No sirve para diagnosticar ni reemplaza la consulta con un gastroenterólogo. No dejes de comer gluten antes de hacerte los estudios: sin gluten, los análisis y la biopsia pueden dar falsos negativos. Ante cualquier duda, consultá a tu médico, al Ministerio de Salud Pública o a las asociaciones de celíacos.</p>
+  </aside>
+</div>
+
+
+<dialog class="about" id="about" aria-labelledby="aboutTitle">
+  <button class="about-x" id="aboutX" type="button" aria-label="Cerrar">✕</button>
+  <div class="about-view" id="aboutView">
+  <div class="about-body">
+    <div class="about-head">
+      <img src="img/gus.jpg" width="480" height="480" alt="Foto de Gustavo Rodríguez">
+      <div>
+        <h2 id="aboutTitle">Hola, soy Gus</h2>
+        <p>Soy Gustavo Rodríguez, Gus. Hace más de 17 años que desarrollo software y hace 30 que soy celíaco, desde los 6: tengo más experiencia esquivando el gluten que escribiendo código. Gluten por dentro junta las dos cosas.</p>
+      </div>
+    </div>
+    <p>Lo hice para que cualquiera pueda ver qué nos pasa por dentro cuando comemos gluten: la familia, los amigos, los compañeros de trabajo o de escuela, y quien recién recibe el diagnóstico.</p>
+    <p>Es un proyecto personal, no un trabajo médico. No soy médico ni nutricionista: armé esta explicación con estudios científicos publicados, y por eso cada paso dice de qué estudio sale. Los tiempos son aproximados y cambian de una persona a otra. No reemplaza una consulta con tu médico.</p>
+    <p>Si encontrás un error, conocés un lugar o tenés un dato que falta, escribime desde el formulario. Más sobre mí y otros proyectos en gustavguez.com.</p>
+    <div class="about-contact">
+      <button id="contactOpen" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Escribime</button>
+      <a href="https://gustavguez.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>gustavguez.com</a>
+    </div>
+  </div>
+  <div class="about-foot"><button class="about-go" id="aboutGo" type="button">Entrar / Empezar</button></div>
+  </div>
+  <!-- Lo recibe Netlify Forms, que detecta este formulario al publicar. Se envía desde js/about.js. -->
+  <form class="about-view" id="contactForm" name="contacto" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" hidden>
+    <input type="hidden" name="form-name" value="contacto">
+    <input type="hidden" name="contexto" id="contactContext">
+    <div class="about-body">
+      <h2 id="contactTitle">Escribime</h2>
+      <p>Contame si encontraste un error, si algo no anda o si tenés un dato que falta. Me llega directo.</p>
+      <p hidden><label>No completar: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+      <label>Tipo
+        <select name="tipo" id="contactType" required>
+          <option value="">Elegí uno…</option>
+          <option value="Error">Error en la información</option>
+          <option value="Mejora">Mejora o dato que falta</option>
+          <option value="Bug">Bug: algo no anda</option>
+          <option value="Otro">Otra cosa</option>
+        </select>
+      </label>
+      <label>Tu mail
+        <input type="email" name="email" required autocomplete="email" placeholder="para poder responderte">
+      </label>
+      <label>Mensaje
+        <textarea name="mensaje" rows="5" required maxlength="5000"></textarea>
+      </label>
+    </div>
+    <div class="about-foot">
+      <p class="contact-status" id="contactStatus" role="status"></p>
+      <div class="contact-actions"><button class="contact-back" id="contactBack" type="button">Volver</button><button class="about-go" id="contactSend" type="submit">Enviar</button></div>
+    </div>
+  </form>
+</dialog>
+</body>
+</html>

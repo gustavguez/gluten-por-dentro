@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://gluten.gustavguez.com/sitemap.xml
