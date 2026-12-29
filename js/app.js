@@ -171,6 +171,11 @@ const ORGANS = [
   { id: "digestivo", name: "Estómago y panza", sev: s => s.gi,
     lv: ["Sin molestias.", "Algo de hinchazón o gases.", "Náuseas, dolor de panza o diarrea.", "Náuseas, vómitos, dolor fuerte o diarrea."] },
   { id: "inmune", name: "Sangre y defensas", sev: s => Math.max(s.il2, s.tcell * 0.9, s.ab),
+    txt: s => {
+      const o = ORGANS.find(x => x.id === "inmune"), L = lvlOf(o.sev(s));
+      if (L < 3 || s.ab >= 0.7) return o.lv[L];
+      return s.tcell * 0.9 >= 0.7 ? "Pico de linfocitos anti‑gluten en sangre." : "IL‑2 muy alta en sangre: el sistema inmune está en plena alarma.";
+    },
     lv: ["Sin señales de alarma.", "Empiezan a circular señales inmunes.", "IL‑2 y linfocitos anti‑gluten en sangre.", "Anticuerpos anti‑tTG altos: la autoinmunidad está activa."] },
   { id: "energia", name: "Energía y anemia", sev: s => s.energy,
     lv: ["Energía normal.", "Algo de cansancio.", "Cansancio marcado; puede faltar hierro.", "Anemia por falta de hierro, folato o B12."] },
@@ -248,7 +253,7 @@ function buildTimeline() {
   $("phases").innerHTML = st.slice(0, -1).map((s, i) => `<i style="flex:1;background:${PHASE_COLOR[st[i + 1].ph === "antes" ? "antes" : st[i + 1].ph]}"></i>`).join("");
   $("ticks").innerHTML = st.map((s, i) => `<button data-i="${i}" style="left:${(i / (st.length - 1)) * 100}%">${s.t}</button>`).join("");
 }
-$("ticks").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { play(false); stepAnim = null; setPos(+b.dataset.i); } });
+$("ticks").addEventListener("click", e => { const b = e.target.closest("button"); if (b) stepTo(+b.dataset.i); });
 
 function setScenario(k) {
   scenario = k;
@@ -296,19 +301,22 @@ for (const sel of [".scope", ".blood"]) {
   const tg = () => { const m = box.classList.toggle("min"); h.setAttribute("aria-expanded", !m); };
   h.addEventListener("click", tg); h.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tg(); } });
 }
+/* ritmo: cuánto tarda cada paso y cuánto avanza el play por segundo */
+const STEP_MS = 2600, PLAY_SPEED = 0.16;
 let stepAnim = null;
 function stepTo(i) {
   const n = stops().length - 1; i = Math.max(0, Math.min(n, i));
-  play(false); stepAnim = { from: v, to: i, t0: performance.now() }; updStepBtns(i);
+  play(false); stepAnim = { from: v, to: i, t0: performance.now(), ms: Math.min(STEP_MS * 2, STEP_MS + 400 * Math.max(0, Math.abs(i - v) - 1)) }; updStepBtns(i);
 }
 function updStepBtns(i) {
   const n = stops().length - 1, k = i === undefined ? Math.round(v) : i;
   $("prevStep").disabled = k <= 0; $("nextStep").disabled = k >= n;
-  $("nextStep").querySelector("span").textContent = k <= 0 ? "Empezar" : "Siguiente";
+  $("nextStep").querySelector(".nx span").textContent = k <= 0 ? "Empezar" : k >= n ? "Fin" : "Siguiente";
+  $("nextWhen").textContent = k < n ? stops()[k + 1].t : "";
 }
 const stepBase = () => stepAnim ? stepAnim.to : v;
 $("prevStep").onclick = () => stepTo(Math.ceil(stepBase() - 0.01) - 1);
-$("nextStep").onclick = () => stepTo(Math.floor(stepBase() + 0.01) + 1);
+$("nextStep").onclick = () => { document.body.classList.add("started"); stepTo(Math.floor(stepBase() + 0.01) + 1); };
 document.addEventListener("keydown", e => {
   if (document.querySelector("dialog[open]") || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
   if (e.key === "ArrowRight") { e.preventDefault(); $("nextStep").click(); }
@@ -331,6 +339,7 @@ function renderStopText(i) {
   ph.className = "chip " + (s.ph === "despues" ? "gluten" : s.ph);
   $("tTitle").textContent = s.title;
   $("nTime").textContent = s.t; $("nTitle").textContent = s.title;
+  $("tlTime").textContent = s.t; $("tlTitle").textContent = s.title;
   $("nPhase").textContent = PHASE_NAME[s.ph]; $("nPhase").className = ph.className;
   $("tStory").innerHTML = s.story.map(p => `<p>${linkRefs(p)}</p>`).join("");
   document.querySelectorAll("#ticks button").forEach((b, k) => b.classList.toggle("on", k === i));
@@ -1051,7 +1060,7 @@ function applyCut() {
   for (const m of organMats) { m.clippingPlanes = on && withOrg ? clipList : null; m.needsUpdate = true; }
   cutHelper.visible = on; capsDirty = true;
   $("cutKey").hidden = !(on && withOrg);
-  $("cutPos").disabled = !on;
+  $("cutPos").disabled = !on; $("grpCut").classList.toggle("on", on);
   ["none", "z", "x", "y"].forEach(k => $("cut" + (k === "none" ? "None" : k.toUpperCase())).setAttribute("aria-pressed", cutMode === k));
   if (!on) return;
   const c = CUT[cutMode], t = $("cutPos").value / 1000;
@@ -1425,7 +1434,7 @@ function fireImpact(e) {
 function impactTick(dt, s) {
   const i = Math.round(v);
   const snap = { gluten: s.gluten, villi: s.villi };
-  if (impPrev && (playing || Math.abs(i - impPrev.i) === 1) && i >= impPrev.i) {
+  if (impPrev && (playing || stepAnim || Math.abs(i - impPrev.i) === 1) && i >= impPrev.i) {
     for (const e of IMPACT) if (!e.done && e.when(impPrev, snap, i)) { e.done = true; fireImpact(e); break; }
   }
   if (v < 0.05) IMPACT.forEach(e => e.done = false);
@@ -1477,7 +1486,7 @@ let last = performance.now(), T = 0;
 function frame(now) {
   const dt = Math.max(0, Math.min(0.05, (now - last) / 1000)); last = now; T += dt;
   if (stepAnim) {
-    stepAnim.t = reduce ? 1 : Math.min(1, (now - stepAnim.t0) / 900);
+    stepAnim.t = reduce ? 1 : Math.min(1, (now - stepAnim.t0) / stepAnim.ms);
     const a = stepAnim, k = a.t < .5 ? 2 * a.t * a.t : 1 - Math.pow(-2 * a.t + 2, 2) / 2;
     setPos(a.from + (a.to - a.from) * k);
     if (a.t >= 1) stepAnim = null;
@@ -1485,7 +1494,7 @@ function frame(now) {
   if (playing) {
     const n = stops().length - 1;
     // slower inside the first exposure stops so the bolus trip is readable
-    setPos(v + dt * 0.33);
+    setPos(v + dt * PLAY_SPEED);
     if (v >= n) play(false);
   }
   const s = current;
@@ -1566,7 +1575,7 @@ function frame(now) {
   // selection emphasis: dim the rest slightly
   // camera tween
   if (camTween) {
-    camTween.t = Math.min(1, camTween.t + dt * 1.6);
+    camTween.t = Math.min(1, camTween.t + dt * 0.8);
     const k = smooth(camTween.t);
     controls.target.lerpVectors(camTween.fromT, camTween.toT, k);
     camera.position.lerpVectors(camTween.fromP, camTween.toP, k);

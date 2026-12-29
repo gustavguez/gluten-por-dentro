@@ -19,6 +19,7 @@ Después abrí http://localhost:8000. Con doble clic en `index.html` no anda, po
 - `index.html`: la página y los metadatos.
 - `js/app.js`: los textos, las fuentes, la línea de tiempo y el 3D.
 - `js/about.js`: la ventana "Sobre mí y contacto".
+- `js/tour.js`: el mini tutorial de la primera vez.
 - `css/style.css`: los estilos.
 - `body-model.json`: el modelo anatómico (glTF binario en base64).
 - `_headers`: las cabeceras de seguridad, para Netlify.
