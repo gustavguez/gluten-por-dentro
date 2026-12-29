@@ -9,6 +9,7 @@
     { el: "scope", t: "El microscopio", p: "Muestra de cerca la pared del intestino. Las vellosidades son esos deditos que absorben la comida: mirá cómo se achatan con el gluten. También podés ver el corte del intestino y de la piel.", before: openScope },
     { el: "grpFood", t: "Elegí qué come", p: "Desde unas migas hasta un plato de fideos. Al tocar una comida, la persona la come." },
     { el: "grpStory", t: "Una vez o todos los días", p: "No es lo mismo un descuido que comer gluten todos los días sin saberlo. Cambiá de historia y compará." },
+    { el: "grpCut", t: "Cortá el cuerpo", p: "Elegí un corte frontal, lateral u horizontal para ver los órganos por dentro. Con la barra movés el corte, y con \"Entero\" volvés al cuerpo completo." },
     { el: "timebar", t: "Avanzá en el tiempo", p: "Tocá el botón amarillo para ir paso a paso, o el play para que avance solo. En la barra podés saltar a cualquier momento." }
   ];
   const box = el => $(el) || document.querySelector("." + el);
