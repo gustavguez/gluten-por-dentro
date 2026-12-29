@@ -399,9 +399,13 @@ function pushEvent(o, from, to) {
   el.innerHTML = `<b>${o.name}<span>${worse ? "▲" : "▼"} ${["Sano", "Leve", "Moderado", "Grave"][to]}</span></b>${txt}<small>${stops()[Math.round(v)].t} · tocá para verlo en el cuerpo</small>`;
   el.onclick = () => { if (typeof openCallout === "function") { select(o.id, true); openCallout(o.id); } else select(o.id); };
   feed.prepend(el);
-  [...feed.children].forEach((c, i) => { c.classList.toggle("old", i >= 2); if (i >= 4) c.remove(); });
-  clearTimeout(el._t);
+  [...feed.children].forEach((c, i) => c.classList.toggle("old", i >= 2));
+  feed.scrollTop = 0; feedEdge();
 }
+// hay a lo sumo un aviso por órgano; si no entran, la lista se desplaza y se desvanece abajo mientras quedan más
+function feedEdge() { const f = $("feed"); f.classList.toggle("more", f.scrollHeight - f.clientHeight - f.scrollTop > 4); }
+$("feed").addEventListener("scroll", feedEdge, { passive: true });
+new ResizeObserver(feedEdge).observe($("feed"));
 function clearFeed() { const f = $("feed"); if (f) f.innerHTML = ""; for (const k in feedLvl) delete feedLvl[k]; }
 function skinReadout() {
   const sk = current.skin;
