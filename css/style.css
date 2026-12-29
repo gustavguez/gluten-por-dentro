@@ -76,6 +76,8 @@ header.top {
 .hovercard { position: absolute; z-index: 4; pointer-events: none; max-width: 250px; background: rgba(10,17,23,.94); border: 1px solid var(--line); border-left: 3px solid var(--hc, var(--heal)); border-radius: 6px; padding: 6px 9px; font-size: 12.5px; line-height: 1.35; }
 .cuttag { position: absolute; z-index: 4; transform: translate(-50%, calc(-100% - 34px)); background: rgba(10,17,23,.95); color: var(--ink); border: 1px solid var(--wheat); border-radius: 6px; padding: 6px 10px; font: 12.5px/1.35 var(--f-body, inherit); text-align: left; cursor: pointer; max-width: 230px; }
 .cuttag::after { content: ""; position: absolute; left: 50%; bottom: -34px; width: 1px; height: 33px; background: var(--wheat); }
+.cuttag.dn { transform: translate(-50%, 34px); }
+.cuttag.dn::after { bottom: auto; top: -34px; }
 .cuttag b { display: block; font-size: 13px; color: var(--wheat); }
 .cuttag small { color: var(--muted); font-size: 11px; }
 .cutkey { position: absolute; right: 16px; bottom: 62px; z-index: 3; display: flex; flex-wrap: wrap; gap: 4px 10px; max-width: 330px; font-size: 11.5px; color: var(--muted); background: rgba(10,17,23,.85); border: 1px solid var(--line); border-radius: 6px; padding: 6px 9px; }

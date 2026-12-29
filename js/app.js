@@ -1600,6 +1600,9 @@ function frame(now) {
       const x = (p.x * 0.5 + 0.5) * canvas.clientWidth, y = (-p.y * 0.5 + 0.5) * canvas.clientHeight;
       const close = camera.position.distanceTo(gutBest.C) < 0.2;
       ct.hidden = p.z > 1 || x < 0 || y < 40 || x > canvas.clientWidth || y > canvas.clientHeight;
+      // si taparía el título del momento, el cartel va debajo del corte
+      const nw = $("now");
+      ct.classList.toggle("dn", y - 34 - ct.offsetHeight < nw.offsetTop + nw.offsetHeight + 6 && Math.abs(x - nw.offsetLeft) < (nw.offsetWidth + ct.offsetWidth) / 2);
       ct.style.left = x + "px"; ct.style.top = y + "px";
       const html = `<b>Intestino delgado cortado</b>Vellosidades al ${Math.round(current.villi * 100)}% de su altura<br><small>${close ? "Dedos rosados = vellosidades · capas aumentadas" : "Tocá para acercarte al corte"}</small>`;
       if (ct._h !== html) { ct.innerHTML = html; ct._h = html; }
@@ -1613,7 +1616,7 @@ function frame(now) {
     const val = o._val || 0;
     const el = tagEls[id];
     const show = id === selected || val >= 0.4 || heat;
-    if (!show) { el.hidden = true; continue; }
+    if (!show || (id === "intestino" && !$("cutTag").hidden)) { el.hidden = true; continue; }
     Pv.copy(organs[id].pos); if (organs[id].tagOff) Pv.add(organs[id].tagOff); body.localToWorld(Pv); Pv.project(camera);
     if (Pv.z > 1) { el.hidden = true; continue; }
     el.hidden = false;
