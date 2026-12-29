@@ -292,8 +292,8 @@ $("readClose").onclick = () => setReading(false);
 document.addEventListener("keydown", e => { if (e.key === "Escape" && document.querySelector(".app.reading") && !document.querySelector("dialog[open]")) setReading(false); });
 (mqWide.addEventListener ? mqWide.addEventListener("change", placePanel) : mqWide.addListener(placePanel));
 placePanel();
-if (!mqWide.matches) { document.querySelector(".scope").classList.add("min"); document.querySelector(".blood").classList.add("min"); }
-else if ($("stage").clientHeight < 560) document.querySelector(".scope").classList.add("min");
+// el microscopio arranca abierto; en el celular el análisis de sangre arranca cerrado
+if (!mqWide.matches) document.querySelector(".blood").classList.add("min");
 { const rc = document.createElement("div"); rc.className = "rcol"; $("stage").appendChild(rc); rc.append(document.querySelector(".blood"), $("feed")); }
 for (const sel of [".scope", ".blood"]) {
   const box = document.querySelector(sel), h = box.querySelector("h3");
@@ -1470,6 +1470,7 @@ function resize() {
 }
 new ResizeObserver(resize).observe($("stage"));
 new ResizeObserver(resizeHisto).observe(hCv);
+new ResizeObserver(resize).observe(vCanvas);
 resize();
 
 /* ---------------------------------------------------------------- animation */
